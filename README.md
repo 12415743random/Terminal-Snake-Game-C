@@ -1,12 +1,13 @@
 # Terminal Snake Game in C
 
-A lightweight, real-time Windows terminal Snake game written in C using parallel 1D coordinate arrays, non-blocking keyboard input, ANSI cursor updates, and persistent high-score storage.
+A lightweight, real-time Windows terminal Snake game written in C using parallel 1D coordinate arrays, non-blocking keyboard input, flicker-free ANSI cursor rendering, and persistent high-score storage.
 
 ## Features
 
-- **Real-Time Controls:** Non-blocking `W` / `A` / `S` / `D` movement via `_kbhit()` and `_getch()` (`<conio.h>`), plus `X` to quit.
-- **Flicker-Free Terminal Rendering:** Uses ANSI escape sequences (`\033[?25l` to hide cursor, `\033[H` to redraw in place) and `Sleep(120)` frame pacing (`<windows.h>`).
-- **Collision & Safe Food Spawning:** Detects border-wall and self-collisions, grows snake segments up to 199 units, and ensures food never spawns on the snake's body.
+- **Parallel 1D Coordinate Arrays:** Tracks up to 199 body segments via `snakeX[200]` and `snakeY[200]`, shifting tail segments forward each frame.
+- **Non-Blocking Real-Time Controls:** Reads `W` / `A` / `S` / `D` movement and `X` quit immediately using `_kbhit()` and `_getch()` (`<conio.h>`) without pausing for `Enter`, while preventing instant 180° self-reversals.
+- **Flicker-Free Rendering:** Hides the console cursor (`\033[?25l`), repositions to the top-left (`\033[H`) each frame instead of repeatedly clearing the screen, and paces gameplay at `Sleep(120)` (`<windows.h>`).
+- **Safe Food Spawning & Collisions:** Checks wall bounds (`30 x 15` arena), self-collisions, and ensures new food (`*`) never spawns on top of an existing snake segment.
 - **Persistent High Score:** Loads and saves the all-time high score in `highscore.txt` via `fopen()`, `fscanf()`, and `fprintf()`.
 
 ## Build & Run (Windows)
